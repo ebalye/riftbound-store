@@ -52,7 +52,8 @@ export function InventoryRow({ listing, onChanged }: InventoryRowProps) {
             src={listing.image_url}
             alt={listing.card_name}
             variant="120w"
-            className="h-12 w-9 shrink-0 rounded object-cover"
+            wrapperClassName="h-12 w-9 shrink-0 rounded"
+            className="h-full w-full object-cover"
           />
           <div>
             <p className="font-semibold text-white">{listing.card_name}</p>
