@@ -60,25 +60,28 @@ export function HandSimulatorModal({
   return (
     <div
       ref={backdropRef}
+      onClick={onClose}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
     >
       <div
         ref={panelRef}
-        className="w-full max-w-2xl space-y-4 rounded-xl border border-[#1E2235] bg-[#131624] p-5 text-slate-100 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-2xl space-y-4 rounded-2xl border border-zinc-800 bg-[#111113] p-5 text-zinc-100 shadow-2xl"
       >
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-display text-lg font-bold">
+            <h2 className="font-display text-lg font-bold text-white">
               Opening Hand Simulator
             </h2>
-            <p className="font-mono text-[11px] text-slate-400">
+            <p className="font-mono text-[11px] text-zinc-400">
               {library.length} cards remaining in Main Deck
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-[#1E2235] hover:text-white"
+            aria-label="Close hand simulator"
+            className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -89,9 +92,9 @@ export function HandSimulatorModal({
             <div
               key={`${card.slug}-${idx}`}
               data-gsap-card
-              className="overflow-hidden rounded-lg border border-[#262B40] bg-[#0B0D14]"
+              className="overflow-hidden rounded-xl border border-zinc-800 bg-[#09090B]"
             >
-              <div className="aspect-[5/7] bg-[#0B0D14]">
+              <div className="aspect-[5/7] bg-[#09090B]">
                 <CardImage
                   src={card.imageUrl}
                   alt={card.name}
@@ -101,7 +104,7 @@ export function HandSimulatorModal({
                   priority
                 />
               </div>
-              <p className="truncate px-2 py-1 text-center text-[11px] font-medium">
+              <p className="truncate px-2 py-1.5 text-center text-[11px] font-medium text-zinc-200">
                 {card.name}
               </p>
             </div>
@@ -112,7 +115,7 @@ export function HandSimulatorModal({
           <button
             type="button"
             onClick={dealNewHand}
-            className="font-mono inline-flex items-center gap-1.5 rounded-lg bg-[#00E5FF] px-4 py-2 text-xs font-bold text-[#0B0D14] hover:brightness-110"
+            className="font-mono inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-bold text-black hover:bg-zinc-200"
           >
             <Shuffle className="h-3.5 w-3.5" />
             Mulligan (New 4)
@@ -121,7 +124,7 @@ export function HandSimulatorModal({
             type="button"
             disabled={library.length === 0}
             onClick={drawOne}
-            className="font-mono inline-flex items-center gap-1.5 rounded-lg border border-[#262B40] bg-[#0B0D14] px-4 py-2 text-xs font-semibold text-white hover:border-[#00E5FF] disabled:opacity-40"
+            className="font-mono inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#09090B] px-4 py-2 text-xs font-semibold text-white hover:border-white disabled:opacity-40"
           >
             <Plus className="h-3.5 w-3.5" />
             Draw Card

@@ -23,19 +23,19 @@ export function SavedDecksHome({
 
   if (decks.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-xl border border-[#1E2235] bg-[#131624] px-6 py-16 text-center">
-        <Layers className="mb-3 h-10 w-10 text-[#00E5FF]" />
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-[#111113] px-6 py-16 text-center">
+        <Layers className="mb-3 h-10 w-10 text-zinc-300" />
         <h2 className="font-display text-xl font-bold text-white">
           No Decks Built Yet
         </h2>
-        <p className="mt-1 max-w-md text-sm text-slate-400">
+        <p className="mt-1 max-w-md text-sm text-zinc-400">
           Pick a Legend and matching Chosen Champion, then build your 40-card
           Main Deck, 12 Runes, and 3 Battlefields.
         </p>
         <button
           type="button"
           onClick={onCreateNew}
-          className="font-mono mt-6 inline-flex items-center gap-2 rounded-lg bg-[#00E5FF] px-5 py-2.5 text-sm font-bold text-[#0B0D14] transition hover:brightness-110"
+          className="font-mono mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-black transition hover:bg-zinc-200"
         >
           <Plus className="h-4 w-4" />
           Create New Deck
@@ -47,13 +47,13 @@ export function SavedDecksHome({
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <p className="font-mono text-xs text-slate-400 uppercase">
+        <p className="font-mono text-xs text-zinc-400 uppercase">
           Your Saved Decks ({decks.length})
         </p>
         <button
           type="button"
           onClick={onCreateNew}
-          className="font-mono inline-flex items-center gap-1.5 rounded-lg bg-[#00E5FF] px-4 py-2 text-xs font-bold text-[#0B0D14] hover:brightness-110"
+          className="font-mono inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-bold text-black transition hover:bg-zinc-200"
         >
           <Plus className="h-4 w-4" />
           Create New Deck
@@ -63,14 +63,19 @@ export function SavedDecksHome({
       <div ref={gridRef} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {decks.map((deck) => {
           const v = validateDeck(deck);
+          const latestVersion = deck.versions?.[deck.versions.length - 1]?.version;
           return (
             <div
               key={deck.id}
               data-gsap-card
-              className="flex flex-col overflow-hidden rounded-xl border border-[#1E2235] bg-[#131624] transition hover:border-[#00E5FF]/50"
+              className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-[#111113] transition hover:border-zinc-500"
             >
-              <div className="flex gap-3 p-4">
-                <div className="h-24 w-17 shrink-0 overflow-hidden rounded-lg bg-[#0B0D14]">
+              <button
+                type="button"
+                onClick={() => onOpenDeck(deck.id)}
+                className="flex gap-3 p-4 text-left"
+              >
+                <div className="h-24 w-17 shrink-0 overflow-hidden rounded-lg border border-zinc-800 bg-[#09090B]">
                   {deck.legend?.imageUrl && (
                     <img
                       src={deck.legend.imageUrl}
@@ -80,10 +85,17 @@ export function SavedDecksHome({
                   )}
                 </div>
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <h3 className="font-display truncate text-base font-bold text-white">
-                    {deck.name}
-                  </h3>
-                  <p className="truncate text-xs text-slate-400">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-display truncate text-base font-bold text-white">
+                      {deck.name}
+                    </h3>
+                    {latestVersion && (
+                      <span className="font-mono shrink-0 rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-[10px] text-zinc-300">
+                        v{latestVersion}
+                      </span>
+                    )}
+                  </div>
+                  <p className="truncate text-xs text-zinc-400">
                     {deck.legend?.name ?? "No Legend"} ·{" "}
                     {deck.chosenChampion?.name ?? "No Champion"}
                   </p>
@@ -92,25 +104,26 @@ export function SavedDecksHome({
                       <RuneBadge key={d} domain={d} />
                     ))}
                   </div>
-                  <p className="font-mono text-[11px] text-[#F5B841]">
+                  <p className="font-mono text-[11px] text-zinc-300">
                     {v.mainCount}/40 Main · {v.runeCount}/12 Runes ·{" "}
                     {v.battlefieldCount}/3 BF
                   </p>
                 </div>
-              </div>
+              </button>
 
-              <div className="mt-auto flex border-t border-[#1E2235]">
+              <div className="mt-auto flex border-t border-zinc-800">
                 <button
                   type="button"
                   onClick={() => onOpenDeck(deck.id)}
-                  className="font-mono flex-1 py-2.5 text-xs font-bold text-[#00E5FF] hover:bg-[#1E2235]"
+                  className="font-mono flex-1 py-2.5 text-xs font-bold text-white transition hover:bg-zinc-900"
                 >
                   Open Deck
                 </button>
                 <button
                   type="button"
+                  aria-label={`Delete ${deck.name}`}
                   onClick={() => onDeleteDeck(deck.id)}
-                  className="border-l border-[#1E2235] px-4 py-2.5 text-slate-400 hover:bg-[#1E2235] hover:text-rose-400"
+                  className="border-l border-zinc-800 px-4 py-2.5 text-zinc-500 transition hover:bg-zinc-900 hover:text-rose-400"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

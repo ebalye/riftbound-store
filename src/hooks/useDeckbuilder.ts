@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { CatalogCard, RuneDomain } from "@/types/catalog";
-import type { DeckState } from "@/types/deck";
+import type { DeckMatchLog, DeckMatchup, DeckState, DeckVisibility } from "@/types/deck";
+import { appendDeckVersion, ensureInitialVersion } from "@/lib/deckbuilder/versions";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import {
   deleteCloudDeck,
@@ -59,9 +60,50 @@ export function useDeckbuilder(allCards: CatalogCard[]) {
   const openDeck = useCallback(
     (id: string) => {
       const found = savedDecks.find((d) => d.id === id);
-      if (found) setDeck(found);
+      if (found) {
+        const initialized = ensureInitialVersion(found);
+        setDeck(initialized);
+      }
     },
     [savedDecks],
+  );
+
+  const commitVersion = useCallback(
+    (label?: string) => {
+      updateActiveDeck((prev) => appendDeckVersion(prev, label));
+    },
+    [updateActiveDeck],
+  );
+
+  const cycleVisibility = useCallback(() => {
+    const order: DeckVisibility[] = ["private", "unlisted", "public"];
+    updateActiveDeck((prev) => {
+      const current: DeckVisibility =
+        prev.visibility ?? (prev.isPublic ? "public" : "unlisted");
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      return { ...prev, visibility: next, isPublic: next === "public" };
+    });
+  }, [updateActiveDeck]);
+
+  const saveGuide = useCallback(
+    (guide: string) => {
+      updateActiveDeck((prev) => ({ ...prev, guide }));
+    },
+    [updateActiveDeck],
+  );
+
+  const updateMatchups = useCallback(
+    (matchups: DeckMatchup[]) => {
+      updateActiveDeck((prev) => ({ ...prev, matchups }));
+    },
+    [updateActiveDeck],
+  );
+
+  const updateMatches = useCallback(
+    (matches: DeckMatchLog[]) => {
+      updateActiveDeck((prev) => ({ ...prev, matches }));
+    },
+    [updateActiveDeck],
   );
 
   const closeEditor = useCallback(() => setDeck(null), []);
@@ -73,7 +115,14 @@ export function useDeckbuilder(allCards: CatalogCard[]) {
   }, [user]);
 
   const togglePublic = useCallback(() => {
-    updateActiveDeck((prev) => ({ ...prev, isPublic: !prev.isPublic }));
+    updateActiveDeck((prev) => {
+      const nextPublic = !prev.isPublic;
+      return {
+        ...prev,
+        isPublic: nextPublic,
+        visibility: nextPublic ? "public" : "unlisted",
+      };
+    });
   }, [updateActiveDeck]);
 
   const selectLegend = useCallback(
@@ -239,5 +288,10 @@ export function useDeckbuilder(allCards: CatalogCard[]) {
     clearDeck,
     importDeckText,
     togglePublic,
+    commitVersion,
+    cycleVisibility,
+    saveGuide,
+    updateMatchups,
+    updateMatches,
   };
 }
