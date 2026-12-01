@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Boxes, LogOut, Package, Store } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
+import { EnvBadge } from "@/components/ui/EnvBadge";
 
 export function DashboardLayout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -23,9 +24,12 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       <header className="border-b border-[#1E2235] bg-[#131624]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-6">
-            <Link to="/dashboard" className="text-sm font-bold text-white">
-              Riftbound Seller Admin
-            </Link>
+            <div className="flex items-center gap-2.5">
+              <Link to="/dashboard" className="text-sm font-bold text-white">
+                Riftbound Seller Admin
+              </Link>
+              <EnvBadge />
+            </div>
             <nav className="flex items-center gap-1">
               <NavLink to="/dashboard" end className={navClass}>
                 <Package className="h-4 w-4" />

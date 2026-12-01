@@ -1,3 +1,5 @@
+import { playSound } from "jiggicons";
+import { Cart } from "jiggicons-react";
 import type { CartItem } from "@/types/store";
 
 const CART_STORAGE_KEY = "riftbound_cart_v1";
@@ -41,6 +43,12 @@ export function getLastCartUpdate(): number {
   return lastUpdatedAt;
 }
 
+function playCartSound(): void {
+  if (typeof window !== "undefined" && typeof AudioContext !== "undefined") {
+    void playSound(Cart.icon, { overlap: true }).catch(() => {});
+  }
+}
+
 export function addToCart(
   item: Omit<CartItem, "quantity">,
   qty = 1,
@@ -57,12 +65,16 @@ export function addToCart(
         : i,
     );
     persistAndNotify(next);
+    if (clamped > existing.quantity) {
+      playCartSound();
+    }
     return next;
   }
   if (item.stockQuantity <= 0) return cartState;
   const clamped = Math.min(item.stockQuantity, Math.max(1, qty));
   const next = [...cartState, { ...item, quantity: clamped }];
   persistAndNotify(next);
+  playCartSound();
   return next;
 }
 

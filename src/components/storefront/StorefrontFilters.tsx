@@ -28,22 +28,22 @@ export function StorefrontFilters({
   onToggleSoldOut,
 }: StorefrontFiltersProps) {
   return (
-    <div className="space-y-4 rounded-xl border border-[#1E2235] bg-[#131624] p-4">
+    <div className="space-y-4 rounded-2xl border border-zinc-800 bg-[#0A0A0B] p-4 text-white">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <input
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search cards for sale by name or code..."
-            className="w-full rounded-lg border border-[#262B40] bg-[#0B0D14] py-2 pr-9 pl-9 text-sm text-white placeholder-slate-500 focus:border-[#00E5FF] focus:outline-none"
+            className="w-full rounded-full border border-zinc-800 bg-[#111113] py-2 pr-9 pl-9 text-sm text-white placeholder-zinc-500 focus:border-white focus:outline-none"
           />
           {search && (
             <button
               type="button"
               onClick={() => onSearchChange("")}
-              className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-white"
+              className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -53,7 +53,7 @@ export function StorefrontFilters({
         <select
           value={condition}
           onChange={(e) => onConditionChange(e.target.value)}
-          className="rounded-xl border border-slate-700/80 bg-slate-950 px-3 py-2 text-sm text-slate-200 focus:border-amber-400 focus:outline-none"
+          className="rounded-full border border-zinc-800 bg-[#111113] px-4 py-2 text-xs font-medium text-zinc-200 focus:border-white focus:outline-none"
         >
           <option value="all">All Conditions</option>
           <option value="Near Mint">Near Mint</option>
@@ -64,7 +64,7 @@ export function StorefrontFilters({
         <select
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value)}
-          className="rounded-xl border border-slate-700/80 bg-slate-950 px-3 py-2 text-sm text-slate-200 focus:border-amber-400 focus:outline-none"
+          className="rounded-full border border-zinc-800 bg-[#111113] px-4 py-2 text-xs font-medium text-zinc-200 focus:border-white focus:outline-none"
         >
           <option value="newest">Newest</option>
           <option value="price_asc">Price: Low to High</option>
@@ -84,10 +84,10 @@ export function StorefrontFilters({
                 key={rune}
                 type="button"
                 onClick={() => onToggleRune(rune)}
-                className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   active
-                    ? style.activeClass
-                    : "border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500"
+                    ? "bg-white text-black"
+                    : "bg-[#111113] text-zinc-300 ring-1 ring-zinc-800 hover:text-white"
                 }`}
               >
                 {style.label}
@@ -96,12 +96,12 @@ export function StorefrontFilters({
           })}
         </div>
 
-        <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+        <label className="flex cursor-pointer items-center gap-2 text-xs text-zinc-400">
           <input
             type="checkbox"
             checked={showSoldOut}
             onChange={onToggleSoldOut}
-            className="h-4 w-4 rounded border-slate-600 accent-amber-400"
+            className="h-4 w-4 rounded border-zinc-700 accent-white"
           />
           Show Sold Out
         </label>

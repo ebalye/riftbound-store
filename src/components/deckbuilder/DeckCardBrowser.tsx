@@ -9,13 +9,15 @@ import {
   getCombinedCardCount,
   getMaxCopies,
   isCardLegalForMainOrSide,
+  MAX_SIDEBOARD_SIZE,
 } from "@/lib/deckbuilder/rules";
 
 export type DeckBrowserTab = "mainboard" | "sideboard" | "battlefields";
-const BATCH_SIZE = 24;
+const BATCH_SIZE = 20;
 
 function getPickerCols(): number {
-  if (typeof window === "undefined") return 4;
+  if (typeof window === "undefined") return 5;
+  if (window.innerWidth >= 1024) return 5;
   if (window.innerWidth >= 768) return 4;
   if (window.innerWidth >= 640) return 3;
   return 2;
@@ -25,17 +27,15 @@ interface DeckCardBrowserProps {
   allCards: CatalogCard[];
   deck: DeckState;
   tab: DeckBrowserTab;
-  compact: boolean;
   scrollerRef: RefObject<HTMLDivElement | null>;
-  onScrollerScroll: () => void;
   onTabChange: (tab: DeckBrowserTab) => void;
   onAddToZone: (zone: "mainboard" | "sideboard", card: CatalogCard) => void;
   onToggleBattlefield: (card: CatalogCard) => void;
 }
 
 export function DeckCardBrowser({
-  allCards, deck, tab, compact, scrollerRef,
-  onScrollerScroll, onTabChange, onAddToZone, onToggleBattlefield,
+  allCards, deck, tab, scrollerRef,
+  onTabChange, onAddToZone, onToggleBattlefield,
 }: DeckCardBrowserProps) {
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
@@ -49,10 +49,16 @@ export function DeckCardBrowser({
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  const isBf = tab === "battlefields";
+  const pool = isBf ? "battlefields" : "cards";
+  const targetZone = tab === "sideboard" ? "sideboard" : "mainboard";
+  const sideboardFull =
+    deck.sideboard.reduce((sum, e) => sum + e.quantity, 0) >= MAX_SIDEBOARD_SIZE;
+
   const filteredCards = useMemo(() => {
     const q = search.trim().toLowerCase();
     return allCards.filter((card) => {
-      if (tab === "battlefields") {
+      if (pool === "battlefields") {
         if (!card.types.includes("battlefield")) return false;
       } else {
         if (!isCardLegalForMainOrSide(card, deck.legend)) return false;
@@ -65,7 +71,7 @@ export function DeckCardBrowser({
         card.publicCode.toLowerCase().includes(q)
       );
     });
-  }, [allCards, deck.legend, tab, typeFilter, search]);
+  }, [allCards, deck.legend, pool, typeFilter, search]);
 
   const rows = useMemo(() => {
     const slice = filteredCards.slice(0, visibleCount);
@@ -77,14 +83,14 @@ export function DeckCardBrowser({
   useEffect(() => {
     setVisibleCount(BATCH_SIZE);
     if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
-  }, [tab, typeFilter, search, deck.legend?.slug, scrollerRef]);
+  }, [pool, typeFilter, search, deck.legend?.slug, scrollerRef]);
 
   useEffect(() => {
-    const lookahead = filteredCards.slice(visibleCount, visibleCount + BATCH_SIZE).map((c) => c.imageUrl);
-    preloadCardImages(lookahead, BATCH_SIZE);
+    const lookahead = filteredCards.slice(visibleCount, visibleCount + 10).map((c) => c.imageUrl);
+    preloadCardImages(lookahead, 10, "240w");
   }, [filteredCards, visibleCount]);
 
-  useCatalogRowScrollEffects(scrollerRef, `${tab}-${rows.length}-${cols}-${compact}`);
+  useCatalogRowScrollEffects(scrollerRef, `${pool}-${rows.length}-${cols}`);
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -103,41 +109,38 @@ export function DeckCardBrowser({
   }, [filteredCards.length, scrollerRef]);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-[#1E2235] bg-[#131624] p-3 sm:p-4">
+    <div className="flex min-h-0 flex-col rounded-xl border border-zinc-800 bg-[#111113] p-3 sm:p-4 [@media(min-width:1024px)_and_(min-height:740px)]:flex-1">
       <DeckBrowserFilterBar
         tab={tab} onTabChange={onTabChange} search={search}
         onSearchChange={setSearch} typeFilter={typeFilter} onTypeFilterChange={setTypeFilter}
       />
 
-      {!deck.legend && tab !== "battlefields" ? (
+      {!deck.legend && !isBf ? (
         <p className="py-12 text-center text-sm text-slate-400">
           Select a Legend above to browse cards matching its domains.
         </p>
       ) : (
-        <div
-          ref={scrollerRef}
-          onScroll={onScrollerScroll}
-          className="min-h-0 flex-1 snap-y snap-mandatory space-y-3 overflow-y-auto scroll-smooth py-2 pr-1"
-        >
+        <div ref={scrollerRef} className="h-[500px] w-full shrink-0 [container-type:size] snap-y snap-mandatory scroll-py-1 space-y-1 overflow-y-auto scroll-smooth py-1 pr-1 [@media(min-width:1024px)_and_(min-height:740px)]:h-auto [@media(min-width:1024px)_and_(min-height:740px)]:min-h-0 [@media(min-width:1024px)_and_(min-height:740px)]:flex-1">
           {rows.map((row, idx) => (
-            <div key={idx} data-gsap-row className="grid origin-center snap-start grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-              {row.map((card) => {
-                const isBf = tab === "battlefields";
-                return (
-                  <DeckCardBrowserTile
-                    key={card.id}
-                    card={card}
-                    isBattlefield={isBf}
-                    bfSelected={deck.battlefields.some((b) => b.slug === card.slug)}
-                    copies={getCombinedCardCount(deck, card.slug)}
-                    maxCopies={getMaxCopies(card)}
-                    onAction={() => (isBf ? onToggleBattlefield(card) : onAddToZone(tab, card))}
-                  />
-                );
-              })}
+            <div
+              key={idx}
+              data-gsap-row
+              style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+              className="grid h-[calc(50cqh-2px)] min-h-[150px] origin-center snap-start gap-1"
+            >
+              {row.map((card) => (
+                <DeckCardBrowserTile
+                  key={card.id} card={card} isBattlefield={isBf}
+                  bfSelected={deck.battlefields.some((b) => b.slug === card.slug)}
+                  targetZone={targetZone} sideboardFull={sideboardFull}
+                  copies={getCombinedCardCount(deck, card.slug)} maxCopies={getMaxCopies(card)}
+                  priority={idx < 2}
+                  onAction={() => (isBf ? onToggleBattlefield(card) : onAddToZone(targetZone, card))}
+                />
+              ))}
             </div>
           ))}
-          <div ref={sentinelRef} className="h-6" />
+          <div ref={sentinelRef} className="!mt-0 h-px" />
         </div>
       )}
     </div>

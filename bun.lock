@@ -7,6 +7,7 @@
       "dependencies": {
         "@supabase/supabase-js": "^2.49.1",
         "gsap": "^3.15.1",
+        "jiggicons-react": "^0.1.1",
         "lucide-react": "^0.475.0",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
@@ -288,6 +289,10 @@
     "is-url": ["is-url@1.2.4", "", {}, "sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww=="],
 
     "isexe": ["isexe@2.0.0", "", {}, "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw=="],
+
+    "jiggicons": ["jiggicons@0.1.2", "", { "bin": { "jiggicons": "bin/jiggicons.js" } }, "sha512-kpIpG/sA6vP3pAVxIa8Ljd2WU4Cn2PheGM9993U5rzWs7acaJxKvhQq9cfORjfBLSsH/bzY7PyOLJ7YcZhmJNA=="],
+
+    "jiggicons-react": ["jiggicons-react@0.1.1", "", { "dependencies": { "jiggicons": "^0.1.0" }, "peerDependencies": { "react": ">=18" } }, "sha512-JnA3WNV3sx9KaBm963e5mClcA/lRF0oxYjx+AXxyxHw1DOfg/oGU9HGGdClPGQJX4cMfRT6UFAN5qI2226U91w=="],
 
     "jiti": ["jiti@2.7.0", "", { "bin": { "jiti": "lib/jiti-cli.mjs" } }, "sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ=="],
 

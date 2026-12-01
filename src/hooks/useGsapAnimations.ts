@@ -65,9 +65,7 @@ export function useCatalogRowScrollEffects(
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller || prefersReducedMotion()) return;
-    const rows = Array.from(
-      scroller.querySelectorAll<HTMLElement>("[data-gsap-row]"),
-    );
+    const rows = Array.from(scroller.querySelectorAll<HTMLElement>("[data-gsap-row]"));
     if (rows.length === 0) return;
 
     const ctx = gsap.context(() => {
@@ -78,26 +76,27 @@ export function useCatalogRowScrollEffects(
             scroller,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.2,
+            scrub: 0.08,
           },
         });
-        tl.fromTo(
-          row,
-          { scale: 0.86, opacity: 0.15 },
-          { scale: 1, opacity: 1, duration: 0.24, ease: "power1.out" },
-        )
-          .to(row, { scale: 1, opacity: 1, duration: 0.52, ease: "none" })
-          .to(row, {
-            scale: 0.86,
-            opacity: 0.15,
-            duration: 0.24,
-            ease: "power1.in",
-          });
+        tl.fromTo(row, { scale: 0.82, opacity: 0.1 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power1.out" })
+          .to(row, { scale: 1, opacity: 1, duration: 0.4, ease: "none" })
+          .to(row, { scale: 0.82, opacity: 0.1, duration: 0.3, ease: "power1.in" });
       }
     }, scrollerRef);
 
-    ScrollTrigger.refresh();
-    return () => ctx.revert();
+    let rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    ro.observe(scroller);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      ctx.revert();
+    };
   }, [scrollerRef, triggerKey]);
 }
 
@@ -110,11 +109,7 @@ export function useModalTransition(
     if (!open || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       if (backdropRef.current) {
-        gsap.fromTo(
-          backdropRef.current,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.2, ease: "power1.out" },
-        );
+        gsap.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" });
       }
       if (panelRef.current) {
         gsap.fromTo(
@@ -137,18 +132,10 @@ export function useDrawerSlide(
     if (!open || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       if (backdropRef.current) {
-        gsap.fromTo(
-          backdropRef.current,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.22, ease: "power1.out" },
-        );
+        gsap.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power1.out" });
       }
       if (drawerRef.current) {
-        gsap.fromTo(
-          drawerRef.current,
-          { x: "100%" },
-          { x: "0%", duration: 0.28, ease: "power3.out", clearProps: "transform" },
-        );
+        gsap.fromTo(drawerRef.current, { x: "100%" }, { x: "0%", duration: 0.28, ease: "power3.out", clearProps: "transform" });
       }
     });
     return () => ctx.revert();

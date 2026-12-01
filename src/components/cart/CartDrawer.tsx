@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { Minus, Plus, Trash2, X } from "lucide-react";
+import { Cart } from "jiggicons-react";
 import { useCart } from "@/hooks/useCart";
 import { useDrawerSlide } from "@/hooks/useGsapAnimations";
 import { formatPhp } from "@/lib/format";
@@ -28,11 +29,11 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
       />
       <aside
         ref={drawerRef}
-        className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#1E2235] bg-[#0B0D14] text-slate-100 shadow-2xl"
+        className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-zinc-800 bg-[#09090B] text-zinc-100 shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-[#1E2235] bg-[#131624] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-zinc-800 bg-[#111113] px-5 py-4">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-[#00E5FF]" />
+            <Cart size={20} className="h-5 w-5 text-white" />
             <h2 className="font-display text-base font-semibold">Your Cart</h2>
           </div>
           <button
@@ -104,7 +105,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <span className="font-mono text-sm font-semibold text-[#F5B841]">
+                    <span className="font-mono text-sm font-semibold text-white">
                       {formatPhp(item.unitPricePhp * item.quantity)}
                     </span>
                   </div>
@@ -115,17 +116,17 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-[#1E2235] bg-[#131624] p-5">
+          <div className="border-t border-zinc-800 bg-[#111113] p-5">
             <div className="mb-4 flex items-center justify-between text-sm">
-              <span className="font-mono text-xs text-slate-400 uppercase">Subtotal</span>
-              <span className="font-mono text-lg font-bold text-[#F5B841]">
+              <span className="font-mono text-xs text-zinc-400 uppercase">Subtotal</span>
+              <span className="font-mono text-lg font-bold text-white">
                 {formatPhp(subtotalPhp)}
               </span>
             </div>
             <Link
               to="/checkout"
               onClick={onClose}
-              className="font-mono flex w-full items-center justify-center rounded-lg bg-[#00E5FF] px-4 py-3 text-sm font-bold text-[#0B0D14] transition hover:brightness-110"
+              className="font-mono flex w-full items-center justify-center rounded-lg bg-white px-4 py-3 text-sm font-bold text-black transition hover:bg-zinc-200"
             >
               Check out
             </Link>

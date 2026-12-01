@@ -20,6 +20,19 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: parsed.error.flatten() }, 400);
     }
     const payload = parsed.data;
+    const xenditEnabled =
+      (Deno.env.get("FEATURE_XENDIT_ENABLED") ?? "false").trim().toLowerCase() ===
+        "true" && Boolean(Deno.env.get("XENDIT_SECRET_KEY"));
+    if (payload.paymentMethod === "xendit" && !xenditEnabled) {
+      return jsonResponse(
+        {
+          error:
+            "Xendit checkout is currently unavailable. Please select Bank Transfer.",
+        },
+        503,
+      );
+    }
+
     const shippingFeePhp = computeShippingFee(payload.deliveryMethod);
 
     const supabase = createClient(

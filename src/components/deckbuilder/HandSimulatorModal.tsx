@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Plus, Shuffle, X } from "lucide-react";
 import { useModalTransition, useStaggerGrid } from "@/hooks/useGsapAnimations";
+import { CardImage } from "@/components/ui/CardImage";
 import type { CatalogCard } from "@/types/catalog";
 import type { DeckState } from "@/types/deck";
 
@@ -91,13 +92,14 @@ export function HandSimulatorModal({
               className="overflow-hidden rounded-lg border border-[#262B40] bg-[#0B0D14]"
             >
               <div className="aspect-[5/7] bg-[#0B0D14]">
-                {card.imageUrl && (
-                  <img
-                    src={card.imageUrl}
-                    alt={card.name}
-                    className="h-full w-full object-cover"
-                  />
-                )}
+                <CardImage
+                  src={card.imageUrl}
+                  alt={card.name}
+                  variant="400w"
+                  srcSetVariants={["240w", "400w", "full"]}
+                  sizes="160px"
+                  priority
+                />
               </div>
               <p className="truncate px-2 py-1 text-center text-[11px] font-medium">
                 {card.name}

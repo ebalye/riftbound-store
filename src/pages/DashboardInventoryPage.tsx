@@ -34,7 +34,7 @@ export function DashboardInventoryPage() {
             className="font-mono inline-flex items-center gap-1.5 rounded-lg bg-[#00E5FF] px-4 py-2 text-xs font-bold text-[#0B0D14] hover:brightness-110"
           >
             <Plus className="h-4 w-4" />
-            Add Card to Store
+            Add Cards to Store
           </button>
         </div>
 

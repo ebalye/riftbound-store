@@ -6,6 +6,7 @@ import { preloadCardImages } from "@/services/image-preloader";
 import { useModalTransition } from "@/hooks/useGsapAnimations";
 import { DeckCardHoverOverlay } from "@/components/deckbuilder/DeckCardHoverOverlay";
 import { DeckImportBox } from "@/components/deckbuilder/DeckImportBox";
+import { CardImage } from "@/components/ui/CardImage";
 
 export type DeckOverlayMode = "legend" | "champion" | "import" | null;
 
@@ -51,9 +52,9 @@ export function DeckOverlayModal({
   );
 
   useEffect(() => {
-    if (mode === "legend") preloadCardImages(legends.map((l) => l.imageUrl), 60);
+    if (mode === "legend") preloadCardImages(legends.map((l) => l.imageUrl), 60, "240w");
     if (mode === "champion") {
-      preloadCardImages(champions.map((c) => c.imageUrl), 20);
+      preloadCardImages(champions.map((c) => c.imageUrl), 20, "240w");
     }
   }, [mode, legends, champions]);
 
@@ -112,9 +113,7 @@ export function DeckOverlayModal({
                   onClick={() => onSelectLegend(l)}
                   className="group relative aspect-[5/7] overflow-hidden rounded-lg border border-[#262B40] bg-[#0B0D14] hover:border-[#00E5FF]"
                 >
-                  {l.imageUrl && (
-                    <img src={l.imageUrl} alt={l.name} decoding="async" className="h-full w-full object-cover" />
-                  )}
+                  <CardImage src={l.imageUrl} alt={l.name} variant="240w" srcSetVariants={["240w", "400w"]} sizes="130px" />
                   <DeckCardHoverOverlay card={l} />
                 </button>
               ))}
@@ -131,9 +130,7 @@ export function DeckOverlayModal({
                 onClick={() => onSelectChampion(c)}
                 className="group relative aspect-[5/7] overflow-hidden rounded-lg border border-[#262B40] bg-[#0B0D14] hover:border-[#F5B841]"
               >
-                {c.imageUrl && (
-                  <img src={c.imageUrl} alt={c.name} decoding="async" className="h-full w-full object-cover" />
-                )}
+                <CardImage src={c.imageUrl} alt={c.name} variant="240w" srcSetVariants={["240w", "400w"]} sizes="130px" />
                 <DeckCardHoverOverlay card={c} />
               </button>
             ))}

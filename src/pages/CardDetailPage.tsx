@@ -3,6 +3,7 @@ import { ArrowLeft, ShoppingBag, Sparkles, Swords } from "lucide-react";
 import { StoreLayout } from "@/components/layout/StoreLayout";
 import { RuneBadge } from "@/components/icons/RuneBadge";
 import { CardRulesText } from "@/components/cards/CardRulesText";
+import { CardImage } from "@/components/ui/CardImage";
 import { useCatalog } from "@/hooks/useCatalog";
 import { useStoreListings } from "@/hooks/useStoreListings";
 import { formatPhp } from "@/lib/format";
@@ -35,14 +36,15 @@ export function CardDetailPage() {
           </div>
         ) : (
           <div className="grid gap-8 md:grid-cols-[320px_1fr]">
-            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
-              {card.imageUrl && (
-                <img
-                  src={card.imageUrl}
-                  alt={card.name}
-                  className="w-full object-cover"
-                />
-              )}
+            <div className="aspect-[5/7] overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+              <CardImage
+                src={card.imageUrl}
+                alt={card.name}
+                variant="full"
+                srcSetVariants={["400w", "full"]}
+                sizes="(min-width: 768px) 320px, 100vw"
+                priority
+              />
             </div>
 
             <div className="space-y-5">

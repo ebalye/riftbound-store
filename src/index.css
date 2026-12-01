@@ -5,10 +5,10 @@
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-arcane-primary: #00E5FF;
-  --color-arcane-secondary: #F5B841;
-  --color-arcane-surface: #131624;
-  --color-arcane-bg: #0B0D14;
+  --color-arcane-primary: #FFFFFF;
+  --color-arcane-secondary: #A1A1AA;
+  --color-arcane-surface: #111113;
+  --color-arcane-bg: #09090B;
 }
 
 h1, h2, h3, .font-display {

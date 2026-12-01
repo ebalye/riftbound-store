@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
+import { FEATURES } from "@/lib/features";
 import { createCheckoutSession } from "@/services/orders";
 import type {
   DeliveryMethod,
@@ -35,7 +36,9 @@ export function CheckoutPage() {
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [deliveryMethod, setDeliveryMethod] =
     useState<DeliveryMethod>("standard_shipping");
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("xendit");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
+    FEATURES.xenditCheckout ? "xendit" : "bank_transfer",
+  );
   const [bankReference, setBankReference] = useState("");
   const [paymentProofUrl, setPaymentProofUrl] = useState("");
   const [shipping, setShipping] = useState<ShippingAddress>(EMPTY_ADDRESS);
@@ -64,11 +67,14 @@ export function CheckoutPage() {
     setError(null);
     setSubmitting(true);
     try {
+      const effectivePaymentMethod: PaymentMethod = FEATURES.xenditCheckout
+        ? paymentMethod
+        : "bank_transfer";
       const res = await createCheckoutSession({
         customerEmail: email,
         marketingOptIn,
         deliveryMethod,
-        paymentMethod,
+        paymentMethod: effectivePaymentMethod,
         paymentProofUrl: paymentProofUrl || undefined,
         bankReference,
         shippingAddress: shipping,

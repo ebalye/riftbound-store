@@ -5,14 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:test": "vite --mode test",
     "build": "tsc -b && vite build",
+    "build:test": "tsc -b && vite build --mode test",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "bun test"
+    "test": "bun test",
+    "supabase:deploy:test": "bash scripts/deploy-supabase.sh test",
+    "supabase:deploy:prod": "bash scripts/deploy-supabase.sh prod",
+    "supabase:seed:test": "supabase db execute --file supabase/seed.test.sql"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
     "gsap": "^3.15.1",
+    "jiggicons-react": "^0.1.1",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

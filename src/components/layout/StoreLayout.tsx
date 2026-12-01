@@ -13,7 +13,7 @@ export function StoreLayout({ children }: { children: ReactNode }) {
   usePageFadeIn(mainRef, pathname);
 
   return (
-    <div className="min-h-screen bg-[#0B0D14] text-slate-100">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
       <StoreNavbar />
       <main ref={mainRef}>{children}</main>
       <FloatingCartButton onOpen={() => setCartOpen(true)} />

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Building2, ExternalLink, Loader2, Lock, Upload } from "lucide-react";
 import type { PaymentMethod } from "@/types/store";
+import { FEATURES } from "@/lib/features";
 import { uploadPaymentProof } from "@/services/payment-proof";
 
 interface CheckoutPaymentBoxProps {
@@ -38,39 +39,52 @@ export function CheckoutPaymentBox({
     }
   };
 
+  const xenditEnabled = FEATURES.xenditCheckout;
+
   return (
     <div className="overflow-hidden rounded-md border border-slate-300 bg-white">
       <label
-        className={`flex cursor-pointer flex-wrap items-center justify-between gap-2 px-4 py-3 ${
-          paymentMethod === "xendit" ? "bg-blue-50/60" : "hover:bg-slate-50"
+        className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 ${
+          !xenditEnabled
+            ? "cursor-not-allowed bg-slate-50/70 opacity-55"
+            : paymentMethod === "xendit"
+              ? "cursor-pointer bg-blue-50/60"
+              : "cursor-pointer hover:bg-slate-50"
         }`}
       >
         <div className="flex items-center gap-2.5">
           <input
             type="radio"
             name="paymentMethod"
-            checked={paymentMethod === "xendit"}
-            onChange={() => onPaymentMethodChange("xendit")}
+            disabled={!xenditEnabled}
+            checked={xenditEnabled && paymentMethod === "xendit"}
+            onChange={() => xenditEnabled && onPaymentMethodChange("xendit")}
             className="h-4 w-4 accent-blue-600"
           />
-          <Lock className="h-4 w-4 text-blue-600" />
+          <Lock className={`h-4 w-4 ${xenditEnabled ? "text-blue-600" : "text-slate-400"}`} />
           <span className="text-sm font-semibold text-slate-900">
             Xendit Secure Checkout
           </span>
         </div>
-        <div className="flex flex-wrap gap-1">
-          {CHANNELS.map((ch) => (
-            <span
-              key={ch}
-              className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700"
-            >
-              {ch}
-            </span>
-          ))}
-        </div>
+        {xenditEnabled ? (
+          <div className="flex flex-wrap gap-1">
+            {CHANNELS.map((ch) => (
+              <span
+                key={ch}
+                className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700"
+              >
+                {ch}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <span className="rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+            Coming Soon
+          </span>
+        )}
       </label>
 
-      {paymentMethod === "xendit" && (
+      {xenditEnabled && paymentMethod === "xendit" && (
         <div className="flex flex-col items-center gap-2 border-t border-slate-200 bg-slate-50 px-6 py-4 text-center">
           <ExternalLink className="h-6 w-6 text-slate-400" />
           <p className="max-w-sm text-xs leading-relaxed text-slate-600">
