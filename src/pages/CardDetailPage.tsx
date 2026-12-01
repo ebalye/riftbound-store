@@ -1,13 +1,13 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ShoppingBag, Sparkles, Swords } from "lucide-react";
+import { ArrowLeft, Sparkles, Swords } from "lucide-react";
 import { StoreLayout } from "@/components/layout/StoreLayout";
 import { RuneBadge } from "@/components/icons/RuneBadge";
 import { CardRulesText } from "@/components/cards/CardRulesText";
+import { AddToCartControl } from "@/components/cart/AddToCartControl";
 import { CardImage } from "@/components/ui/CardImage";
 import { useCatalog } from "@/hooks/useCatalog";
 import { useStoreListings } from "@/hooks/useStoreListings";
 import { formatPhp } from "@/lib/format";
-import { addToCart } from "@/lib/cart/cart-store";
 
 export function CardDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -108,31 +108,14 @@ export function CardDetailPage() {
                             : "Sold out"}
                         </p>
                       </div>
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-3">
                         <span className="text-base font-bold text-amber-300">
                           {formatPhp(Number(listing.price_php))}
                         </span>
-                        <button
-                          type="button"
-                          disabled={listing.stock_quantity <= 0}
-                          onClick={() =>
-                            addToCart({
-                              listingId: listing.id,
-                              cardSlug: listing.card_slug,
-                              cardName: listing.card_name,
-                              publicCode: listing.public_code,
-                              imageUrl: listing.image_url,
-                              condition: listing.condition,
-                              finish: listing.finish,
-                              unitPricePhp: Number(listing.price_php),
-                              stockQuantity: listing.stock_quantity,
-                            })
-                          }
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-300 disabled:bg-slate-800 disabled:text-slate-500"
-                        >
-                          <ShoppingBag className="h-3.5 w-3.5" />
-                          Add to Cart
-                        </button>
+                        <AddToCartControl
+                          listing={listing}
+                          label="Add to Cart"
+                        />
                       </div>
                     </div>
                   ))

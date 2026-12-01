@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
 import { Sparkles, Swords } from "lucide-react";
-import { Cart } from "jiggicons-react";
 import type { CatalogCard } from "@/types/catalog";
 import type { StoreListing } from "@/types/store";
 import { RuneBadge } from "@/components/icons/RuneBadge";
 import { formatPhp } from "@/lib/format";
-import { addToCart } from "@/lib/cart/cart-store";
+import { AddToCartControl } from "@/components/cart/AddToCartControl";
 import { CardImage } from "@/components/ui/CardImage";
 
 interface CatalogCardTileProps {
@@ -74,29 +73,9 @@ export function CatalogCardTile({ card, listing, priority = false }: CatalogCard
         </div>
 
         {inStock && (
-          <button
-            type="button"
-            onClick={() =>
-              addToCart(
-                {
-                  listingId: listing.id,
-                  cardSlug: listing.card_slug,
-                  cardName: listing.card_name,
-                  publicCode: listing.public_code,
-                  imageUrl: listing.image_url,
-                  condition: listing.condition,
-                  finish: listing.finish,
-                  unitPricePhp: Number(listing.price_php),
-                  stockQuantity: listing.stock_quantity,
-                },
-                1,
-              )
-            }
-            className="font-mono mt-auto inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-black transition hover:bg-zinc-200"
-          >
-            <Cart size={14} className="h-3.5 w-3.5" />
-            Add to Cart
-          </button>
+          <div className="mt-auto pt-1">
+            <AddToCartControl listing={listing} label="Add to Cart" fullWidth />
+          </div>
         )}
       </div>
     </article>

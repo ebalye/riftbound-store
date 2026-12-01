@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { Cart } from "jiggicons-react";
 import type { StoreListing } from "@/types/store";
 import { formatPhp } from "@/lib/format";
-import { addToCart } from "@/lib/cart/cart-store";
+import { AddToCartControl } from "@/components/cart/AddToCartControl";
 import { CardImage } from "@/components/ui/CardImage";
 
 interface StorefrontCardTileProps {
@@ -11,24 +10,6 @@ interface StorefrontCardTileProps {
 
 export function StorefrontCardTile({ listing }: StorefrontCardTileProps) {
   const soldOut = listing.stock_quantity <= 0;
-
-  const handleAdd = () => {
-    if (soldOut) return;
-    addToCart(
-      {
-        listingId: listing.id,
-        cardSlug: listing.card_slug,
-        cardName: listing.card_name,
-        publicCode: listing.public_code,
-        imageUrl: listing.image_url,
-        condition: listing.condition,
-        finish: listing.finish,
-        unitPricePhp: Number(listing.price_php),
-        stockQuantity: listing.stock_quantity,
-      },
-      1,
-    );
-  };
 
   return (
     <article
@@ -69,19 +50,13 @@ export function StorefrontCardTile({ listing }: StorefrontCardTileProps) {
           </p>
         </div>
 
-        <div className="mt-auto flex items-center justify-between border-t border-zinc-800 pt-2.5">
-          <span className="font-mono text-sm font-bold text-white">
-            {formatPhp(Number(listing.price_php))}
-          </span>
-          <button
-            type="button"
-            disabled={soldOut}
-            onClick={handleAdd}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-black transition hover:bg-zinc-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
-          >
-            <Cart size={13} className="h-3.5 w-3.5" />
-            {soldOut ? "Sold Out" : "Add"}
-          </button>
+        <div className="mt-auto space-y-2 border-t border-zinc-800 pt-2.5">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-sm font-bold text-white">
+              {formatPhp(Number(listing.price_php))}
+            </span>
+          </div>
+          <AddToCartControl listing={listing} fullWidth />
         </div>
       </div>
     </article>

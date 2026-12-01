@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ShoppingBag, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import type { CatalogCard } from "@/types/catalog";
 import type { StoreListing } from "@/types/store";
 import { formatPhp } from "@/lib/format";
-import { addToCart } from "@/lib/cart/cart-store";
+import { AddToCartControl } from "@/components/cart/AddToCartControl";
 import { CardRulesText } from "@/components/cards/CardRulesText";
 import { CardImage } from "@/components/ui/CardImage";
 import { useModalTransition } from "@/hooks/useGsapAnimations";
@@ -33,23 +33,6 @@ export function KarutaCardModal({ card, listing, onClose }: KarutaCardModalProps
   if (!card) return null;
 
   const inStock = Boolean(listing && listing.stock_quantity > 0);
-  const handleAdd = () => {
-    if (!listing || !inStock) return;
-    addToCart(
-      {
-        listingId: listing.id,
-        cardSlug: listing.card_slug,
-        cardName: listing.card_name,
-        publicCode: listing.public_code,
-        imageUrl: listing.image_url,
-        condition: listing.condition,
-        finish: listing.finish,
-        unitPricePhp: Number(listing.price_php),
-        stockQuantity: listing.stock_quantity,
-      },
-      1,
-    );
-  };
 
   return (
     <div
@@ -107,14 +90,10 @@ export function KarutaCardModal({ card, listing, onClose }: KarutaCardModalProps
 
           <div className="flex flex-wrap items-center gap-2.5 border-t border-zinc-800 pt-4">
             {inStock && listing && (
-              <button
-                type="button"
-                onClick={handleAdd}
-                className="font-mono inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-black transition hover:bg-zinc-200 active:scale-[0.98]"
-              >
-                <ShoppingBag className="h-3.5 w-3.5" />
-                Add {formatPhp(Number(listing.price_php))}
-              </button>
+              <AddToCartControl
+                listing={listing}
+                label={`Add ${formatPhp(Number(listing.price_php))}`}
+              />
             )}
             <Link
               to={`/cards/${card.slug}`}
