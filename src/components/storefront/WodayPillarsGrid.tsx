@@ -22,14 +22,16 @@ const PILLARS = [
   },
   {
     icon: BookOpen,
-    eyebrow: "Collection",
-    title: "Track & trade in.",
-    body: FEATURES.metaHub
-      ? "Log your personal binder, check meta lists, or submit cards to the buylist."
-      : "Log your personal binder or submit cards directly to the buylist.",
-    pills: FEATURES.metaHub
-      ? ["My Binder", "Instant Buylist", "Meta Hub"]
-      : ["My Binder", "Instant Buylist"],
+    eyebrow: "Account & Vault",
+    title: "Track orders & lists.",
+    body: "Browse the full card catalog, save 40-card deck lists, and track your store orders.",
+    pills: [
+      "Card Catalog",
+      "Saved Decks",
+      ...(FEATURES.binder ? ["My Binder"] : []),
+      ...(FEATURES.buylist ? ["Instant Buylist"] : []),
+      ...(FEATURES.metaHub ? ["Meta Hub"] : []),
+    ],
   },
 ];
 

@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { BookMarked, Layers, Search } from "lucide-react";
+import { FEATURES } from "@/lib/features";
 
 const CONNECTIONS = [
   { to: "/catalog", label: "Catalog", icon: Search },
   { to: "/deckbuilder", label: "Deckbuilder", icon: Layers },
-  { to: "/binder", label: "Binder", icon: BookMarked },
+  ...(FEATURES.binder ? [{ to: "/binder", label: "Binder", icon: BookMarked }] : []),
 ];
 
 export function WodayConnectorBand() {

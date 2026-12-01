@@ -1,4 +1,4 @@
-export type FeatureKey = "xenditCheckout" | "metaHub";
+export type FeatureKey = "xenditCheckout" | "metaHub" | "binder" | "buylist";
 
 export function parseFeatureFlag(
   raw: string | undefined,
@@ -20,6 +20,8 @@ const env = (import.meta.env ?? {}) as Record<string, string | undefined>;
 export const FEATURES: Record<FeatureKey, boolean> = {
   xenditCheckout: parseFeatureFlag(env.VITE_FEATURE_XENDIT, false),
   metaHub: parseFeatureFlag(env.VITE_FEATURE_META, false),
+  binder: parseFeatureFlag(env.VITE_FEATURE_BINDER, false),
+  buylist: parseFeatureFlag(env.VITE_FEATURE_BUYLIST, false),
 };
 
 export function isFeatureEnabled(key: FeatureKey): boolean {

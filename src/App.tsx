@@ -42,8 +42,32 @@ export function App() {
           <Route path="/deckbuilder" element={<DeckbuilderPage />} />
           <Route path="/decks/:id" element={<PublicDeckPage />} />
           <Route path="/account" element={<AccountPage />} />
-          <Route path="/binder" element={<BinderPage />} />
-          <Route path="/buylist" element={<BuylistPage />} />
+          <Route
+            path="/binder"
+            element={
+              FEATURES.binder ? (
+                <BinderPage />
+              ) : (
+                <FeatureLockedPage
+                  title="Personal Binder is coming soon"
+                  description="We are finishing personal binder tracking and collection valuation. Check back soon."
+                />
+              )
+            }
+          />
+          <Route
+            path="/buylist"
+            element={
+              FEATURES.buylist ? (
+                <BuylistPage />
+              ) : (
+                <FeatureLockedPage
+                  title="Buylist & Trade-In is coming soon"
+                  description="We are setting up automated trade-in quotes and buylist submissions. Check back soon."
+                />
+              )
+            }
+          />
           <Route
             path="/meta"
             element={

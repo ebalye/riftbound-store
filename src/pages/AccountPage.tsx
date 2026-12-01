@@ -5,6 +5,7 @@ import { StoreLayout } from "@/components/layout/StoreLayout";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { fetchMyOrders } from "@/services/account";
 import { AccountOrdersList } from "@/components/account/AccountOrdersList";
+import { FEATURES } from "@/lib/features";
 import type { Order } from "@/types/store";
 
 export function AccountPage() {
@@ -55,13 +56,15 @@ export function AccountPage() {
                 <p className="font-mono text-xs text-slate-400">{user.email}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Link
-                  to="/binder"
-                  className="font-mono inline-flex items-center gap-1.5 rounded-lg border border-[#262B40] bg-[#0B0D14] px-3 py-2 text-xs text-slate-200 hover:border-[#00E5FF]"
-                >
-                  <BookMarked className="h-3.5 w-3.5 text-[#00E5FF]" />
-                  My Binder
-                </Link>
+                {FEATURES.binder && (
+                  <Link
+                    to="/binder"
+                    className="font-mono inline-flex items-center gap-1.5 rounded-lg border border-[#262B40] bg-[#0B0D14] px-3 py-2 text-xs text-slate-200 hover:border-[#00E5FF]"
+                  >
+                    <BookMarked className="h-3.5 w-3.5 text-[#00E5FF]" />
+                    My Binder
+                  </Link>
+                )}
                 <Link
                   to="/deckbuilder"
                   className="font-mono inline-flex items-center gap-1.5 rounded-lg border border-[#262B40] bg-[#0B0D14] px-3 py-2 text-xs text-slate-200 hover:border-[#00E5FF]"
@@ -69,13 +72,15 @@ export function AccountPage() {
                   <Layers className="h-3.5 w-3.5 text-[#F5B841]" />
                   Decks
                 </Link>
-                <Link
-                  to="/buylist"
-                  className="font-mono inline-flex items-center gap-1.5 rounded-lg border border-[#262B40] bg-[#0B0D14] px-3 py-2 text-xs text-slate-200 hover:border-[#00E5FF]"
-                >
-                  <Repeat className="h-3.5 w-3.5 text-emerald-400" />
-                  Buylist
-                </Link>
+                {FEATURES.buylist && (
+                  <Link
+                    to="/buylist"
+                    className="font-mono inline-flex items-center gap-1.5 rounded-lg border border-[#262B40] bg-[#0B0D14] px-3 py-2 text-xs text-slate-200 hover:border-[#00E5FF]"
+                  >
+                    <Repeat className="h-3.5 w-3.5 text-emerald-400" />
+                    Buylist
+                  </Link>
+                )}
               </div>
             </div>
 

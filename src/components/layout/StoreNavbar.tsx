@@ -10,8 +10,8 @@ const NAV_ITEMS = [
   { to: "/", label: "Storefront", end: true },
   { to: "/catalog", label: "Catalog" },
   { to: "/deckbuilder", label: "Deckbuilder" },
-  { to: "/binder", label: "Binder" },
-  { to: "/buylist", label: "Buylist" },
+  ...(FEATURES.binder ? [{ to: "/binder", label: "Binder" }] : []),
+  ...(FEATURES.buylist ? [{ to: "/buylist", label: "Buylist" }] : []),
   ...(FEATURES.metaHub ? [{ to: "/meta", label: "Meta" }] : []),
 ];
 

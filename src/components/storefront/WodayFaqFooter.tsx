@@ -77,8 +77,12 @@ export function WodayFaqFooter() {
           <div className="flex flex-wrap gap-5 text-xs text-zinc-400">
             <Link to="/catalog" className="hover:text-white">Catalog</Link>
             <Link to="/deckbuilder" className="hover:text-white">Deckbuilder</Link>
-            <Link to="/binder" className="hover:text-white">Binder</Link>
-            <Link to="/buylist" className="hover:text-white">Buylist</Link>
+            {FEATURES.binder && (
+              <Link to="/binder" className="hover:text-white">Binder</Link>
+            )}
+            {FEATURES.buylist && (
+              <Link to="/buylist" className="hover:text-white">Buylist</Link>
+            )}
             {FEATURES.metaHub && (
               <Link to="/meta" className="hover:text-white">Meta</Link>
             )}
