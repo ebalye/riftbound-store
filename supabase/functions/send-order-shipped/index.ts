@@ -1,0 +1,76 @@
+import { createClient } from "npm:@supabase/supabase-js@2.49.1";
+import { corsHeaders, jsonResponse } from "../_shared/cors.ts";
+import { sendOrderShippedEmail, type OrderEmailPayload } from "../_shared/resend.ts";
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? serviceKey;
+  const adminClient = createClient(supabaseUrl, serviceKey);
+  let targetOrderId = "";
+
+  try {
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const userClient = createClient(supabaseUrl, anonKey, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: userData } = await userClient.auth.getUser();
+    const userEmail = (userData.user?.email ?? "").trim().toLowerCase();
+
+    const { data: adminRow } = await adminClient
+      .from("seller_admins")
+      .select("email")
+      .ilike("email", userEmail)
+      .maybeSingle();
+
+    if (!userEmail || !adminRow) {
+      return jsonResponse({ error: "Unauthorized" }, 401);
+    }
+
+    const { orderId } = (await req.json()) as { orderId?: string };
+    if (!orderId) return jsonResponse({ error: "Missing orderId" }, 400);
+    targetOrderId = orderId;
+
+    const { data: order, error } = await adminClient
+      .from("orders")
+      .select("*, order_items(*)")
+      .eq("id", orderId)
+      .single();
+
+    if (error || !order) {
+      return jsonResponse({ error: "Order not found" }, 404);
+    }
+
+    const result = await sendOrderShippedEmail(order as OrderEmailPayload);
+    await adminClient
+      .from("orders")
+      .update(
+        result.sent
+          ? {
+              shipped_email_sent_at: new Date().toISOString(),
+              shipped_email_id: result.id ?? null,
+              last_email_error: null,
+            }
+          : { last_email_error: result.reason ?? "Email not sent" },
+      )
+      .eq("id", orderId);
+
+    return jsonResponse(result);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Email send failed";
+    if (targetOrderId) {
+      await adminClient
+        .from("orders")
+        .update({ last_email_error: message })
+        .eq("id", targetOrderId);
+    }
+    return jsonResponse({ error: message }, 500);
+  }
+});
