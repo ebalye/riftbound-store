@@ -22,15 +22,17 @@ Deno.serve(async (req) => {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: userData } = await userClient.auth.getUser();
-    const userEmail = (userData.user?.email ?? "").trim().toLowerCase();
+    const userId = userData.user?.id;
 
-    const { data: adminRow } = await adminClient
-      .from("seller_admins")
-      .select("email")
-      .ilike("email", userEmail)
-      .maybeSingle();
+    const { data: profile } = userId
+      ? await adminClient
+          .from("profiles")
+          .select("permission_role")
+          .eq("id", userId)
+          .maybeSingle()
+      : { data: null };
 
-    if (!userEmail || !adminRow) {
+    if (!userId || profile?.permission_role !== "admin") {
       return jsonResponse({ error: "Unauthorized" }, 401);
     }
 

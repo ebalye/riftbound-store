@@ -1,8 +1,12 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
-import { getSellerAdminEmail, supabase } from "@/lib/supabase/client";
-import { ensureUserProfile } from "@/services/profiles";
+import { supabase } from "@/lib/supabase/client";
+import {
+  ensureUserProfile,
+  fetchUserRole,
+  isAdminRole,
+} from "@/services/profiles";
 
 export function AuthCallbackPage() {
   const navigate = useNavigate();
@@ -17,11 +21,8 @@ export function AuthCallbackPage() {
       const user = data.session?.user;
       if (user) {
         await ensureUserProfile(user).catch(() => undefined);
-        const adminEmail = getSellerAdminEmail();
-        const isAdmin =
-          Boolean(adminEmail) &&
-          (user.email ?? "").trim().toLowerCase() === adminEmail;
-        navigate(isAdmin ? "/dashboard" : "/", { replace: true });
+        const role = await fetchUserRole(user.id);
+        navigate(isAdminRole(role) ? "/dashboard" : "/", { replace: true });
         return;
       }
       navigate("/dashboard/login", { replace: true });

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { getSellerAdminEmail, supabase } from "@/lib/supabase/client";
+import { supabase } from "@/lib/supabase/client";
+import { fetchUserRole, isAdminRole } from "@/services/profiles";
 
 export function useAdminAuth() {
   const [user, setUser] = useState<User | null>(null);
@@ -8,16 +9,19 @@ export function useAdminAuth() {
   const [unauthorized, setUnauthorized] = useState(false);
 
   useEffect(() => {
-    const checkUser = (currentUser: User | null) => {
+    let active = true;
+
+    const checkUser = async (currentUser: User | null) => {
+      if (!active) return;
       if (!currentUser) {
         setUser(null);
         setUnauthorized(false);
         setLoading(false);
         return;
       }
-      const adminEmail = getSellerAdminEmail();
-      const userEmail = (currentUser.email ?? "").trim().toLowerCase();
-      if (adminEmail && userEmail !== adminEmail) {
+      const role = await fetchUserRole(currentUser.id);
+      if (!active) return;
+      if (!isAdminRole(role)) {
         setUser(null);
         setUnauthorized(true);
       } else {
@@ -27,15 +31,18 @@ export function useAdminAuth() {
       setLoading(false);
     };
 
-    supabase.auth.getSession().then(({ data }) => {
-      checkUser(data.session?.user ?? null);
+    void supabase.auth.getSession().then(({ data }) => {
+      void checkUser(data.session?.user ?? null);
     });
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      checkUser(session?.user ?? null);
+      void checkUser(session?.user ?? null);
     });
 
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   return { user, loading, unauthorized };

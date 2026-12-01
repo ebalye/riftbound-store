@@ -16,7 +16,7 @@ const NAV_ITEMS = [
 ];
 
 export function StoreNavbar() {
-  const { user, signOut } = useAuthUser();
+  const { user, isAdmin, signOut } = useAuthUser();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -66,13 +66,15 @@ export function StoreNavbar() {
           ) : (
             <NavLink to="/signup" className={linkClass}>Sign up</NavLink>
           )}
-          <Link
-            to="/dashboard"
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-zinc-200 active:scale-[0.98]"
-          >
-            <LayoutDashboard className="h-3.5 w-3.5" />
-            Admin
-          </Link>
+          {isAdmin && (
+            <Link
+              to="/dashboard"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-zinc-200 active:scale-[0.98]"
+            >
+              <LayoutDashboard className="h-3.5 w-3.5" />
+              Admin
+            </Link>
+          )}
         </div>
 
         <button
@@ -100,13 +102,15 @@ export function StoreNavbar() {
           ) : (
             <NavLink to="/signup" onClick={() => setMenuOpen(false)} className={linkClass}>Sign up</NavLink>
           )}
-          <Link
-            to="/dashboard"
-            onClick={() => setMenuOpen(false)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black"
-          >
-            <LayoutDashboard className="h-3.5 w-3.5" /> Admin
-          </Link>
+          {isAdmin && (
+            <Link
+              to="/dashboard"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black"
+            >
+              <LayoutDashboard className="h-3.5 w-3.5" /> Admin
+            </Link>
+          )}
         </nav>
       )}
     </header>

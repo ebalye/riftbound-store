@@ -1,5 +1,23 @@
 import type { User } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase/client";
+import {
+  isAdminRole,
+  normalizePermissionRole,
+  type PermissionRole,
+} from "@/lib/roles";
+
+export { isAdminRole, type PermissionRole };
+
+export async function fetchUserRole(userId: string): Promise<PermissionRole> {
+  if (!isSupabaseConfigured || !userId) return "customer";
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("permission_role")
+    .eq("id", userId)
+    .maybeSingle();
+  if (error || !data?.permission_role) return "customer";
+  return normalizePermissionRole(data.permission_role);
+}
 
 export async function ensureUserProfile(user: User): Promise<void> {
   if (!isSupabaseConfigured) return;

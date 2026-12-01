@@ -29,7 +29,3 @@ export const isSupabaseConfigured = Boolean(
 );
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
-
-export function getSellerAdminEmail(): string {
-  return (import.meta.env.VITE_SELLER_ADMIN_EMAIL ?? "").trim().toLowerCase();
-}
