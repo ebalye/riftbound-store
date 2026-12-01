@@ -89,10 +89,10 @@ export function DashboardOrdersPage() {
                 key={t}
                 type="button"
                 onClick={() => setTab(t)}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition ${
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition ${
                   tab === t
-                    ? "bg-amber-400 text-slate-950"
-                    : "bg-slate-900 text-slate-300 hover:bg-slate-800"
+                    ? "bg-white text-black"
+                    : "border border-zinc-800 bg-[#111113] text-zinc-300 hover:border-zinc-600 hover:text-white"
                 }`}
               >
                 {t.replace("_", " ")}
@@ -101,20 +101,20 @@ export function DashboardOrdersPage() {
           </div>
 
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search order #, email, or card..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2 pr-3 pl-9 text-xs text-white"
+              className="w-full rounded-full border border-zinc-800 bg-[#111113] py-2 pr-3 pl-9 text-xs text-white placeholder-zinc-500 focus:border-white focus:outline-none"
             />
           </div>
         </div>
 
         <div className="space-y-3">
           {filtered.length === 0 ? (
-            <p className="rounded-2xl border border-slate-800 bg-slate-900/40 p-8 text-center text-sm text-slate-400">
+            <p className="rounded-2xl border border-zinc-800 bg-[#111113] p-8 text-center text-sm text-zinc-400">
               No orders found.
             </p>
           ) : (

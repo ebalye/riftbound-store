@@ -33,12 +33,26 @@ Deno.serve(async (req) => {
       );
     }
 
-    const shippingFeePhp = computeShippingFee(payload.deliveryMethod);
+    let shippingFeePhp = computeShippingFee(payload.deliveryMethod);
+    let meetupLocationName = payload.meetupLocationName ?? null;
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
     );
+
+    if (payload.deliveryMethod === "local_pickup" && payload.meetupLocationId) {
+      const { data: meetup } = await supabase
+        .from("meetup_locations")
+        .select("name, address, fee_php")
+        .eq("id", payload.meetupLocationId)
+        .eq("is_active", true)
+        .maybeSingle();
+      if (meetup) {
+        shippingFeePhp = Number(meetup.fee_php) || 0;
+        meetupLocationName = `${meetup.name} (${meetup.address})`;
+      }
+    }
 
     const { data: rpcRows, error: rpcError } = await supabase.rpc(
       "create_order_and_reserve_stock",
@@ -82,6 +96,7 @@ Deno.serve(async (req) => {
           payment_channel: "BANK_TRANSFER",
           payment_proof_url: payload.paymentProofUrl ?? null,
           bank_reference: payload.bankReference || null,
+          meetup_location_name: meetupLocationName,
         })
         .eq("id", created.order_id);
 

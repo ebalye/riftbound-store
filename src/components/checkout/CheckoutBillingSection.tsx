@@ -16,23 +16,23 @@ export function CheckoutBillingSection({
 }: CheckoutBillingSectionProps) {
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold">Billing address</h2>
-      <div className="overflow-hidden rounded-md border border-slate-300">
-        <label className="flex cursor-pointer items-center gap-3 p-3.5 text-sm">
+      <h2 className="font-display text-lg font-semibold text-white">Billing address</h2>
+      <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-[#111113]">
+        <label className="flex cursor-pointer items-center gap-3 p-3.5 text-sm text-zinc-200">
           <input
             type="radio"
             checked={sameBilling}
             onChange={() => onSameBillingChange(true)}
-            className="h-4 w-4 accent-blue-600"
+            className="h-4 w-4 accent-white"
           />
           Same as shipping address
         </label>
-        <label className="flex cursor-pointer items-center gap-3 border-t border-slate-200 p-3.5 text-sm">
+        <label className="flex cursor-pointer items-center gap-3 border-t border-zinc-800 p-3.5 text-sm text-zinc-200">
           <input
             type="radio"
             checked={!sameBilling}
             onChange={() => onSameBillingChange(false)}
-            className="h-4 w-4 accent-blue-600"
+            className="h-4 w-4 accent-white"
           />
           Use a different billing address
         </label>

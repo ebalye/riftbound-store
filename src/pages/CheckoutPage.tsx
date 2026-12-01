@@ -1,11 +1,13 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { FEATURES } from "@/lib/features";
 import { createCheckoutSession } from "@/services/orders";
+import { fetchActiveMeetupLocations } from "@/services/meetup-locations";
 import type {
   DeliveryMethod,
+  MeetupLocation,
   PaymentMethod,
   ShippingAddress,
 } from "@/types/store";
@@ -47,14 +49,29 @@ export function CheckoutPage() {
   const [customerNote, setCustomerNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [meetupLocations, setMeetupLocations] = useState<MeetupLocation[]>([]);
+  const [selectedMeetupId, setSelectedMeetupId] = useState("");
 
-  const shippingFeePhp = deliveryMethod === "standard_shipping" ? 120 : 0;
+  useEffect(() => {
+    void fetchActiveMeetupLocations().then((locs) => {
+      setMeetupLocations(locs);
+      if (locs[0]) setSelectedMeetupId(locs[0].id);
+    });
+  }, []);
+
+  const selectedMeetup = meetupLocations.find((m) => m.id === selectedMeetupId);
+  const shippingFeePhp =
+    deliveryMethod === "standard_shipping"
+      ? 120
+      : deliveryMethod === "local_pickup"
+        ? Number(selectedMeetup?.fee_php ?? 0)
+        : 0;
 
   if (items.length === 0) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-slate-900">
-        <p className="text-lg font-semibold">Your cart is empty</p>
-        <Link to="/" className="mt-3 text-sm font-medium text-blue-600 underline">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#09090B] px-4 text-zinc-100">
+        <p className="font-display text-lg font-semibold text-white">Your cart is empty</p>
+        <Link to="/" className="mt-3 text-sm font-medium text-zinc-400 underline hover:text-white">
           Return to storefront
         </Link>
       </div>
@@ -77,6 +94,14 @@ export function CheckoutPage() {
         paymentMethod: effectivePaymentMethod,
         paymentProofUrl: paymentProofUrl || undefined,
         bankReference,
+        meetupLocationId:
+          deliveryMethod === "local_pickup" && selectedMeetup
+            ? selectedMeetup.id
+            : undefined,
+        meetupLocationName:
+          deliveryMethod === "local_pickup" && selectedMeetup
+            ? `${selectedMeetup.name} (${selectedMeetup.address})`
+            : undefined,
         shippingAddress: shipping,
         billingAddress: sameBilling ? shipping : billing,
         customerNote,
@@ -97,13 +122,18 @@ export function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
-      <header className="border-b border-slate-200 px-4 py-4">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link to="/" className="text-lg font-bold tracking-tight">
-            Riftbound Vault
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
+      <header className="border-b border-zinc-900 bg-black/95 px-4 py-4">
+        <div className="mx-auto flex max-w-[1220px] items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 p-1.5">
+              <img src="/logo.png" alt="Karl Evalle" className="h-full w-full object-contain" />
+            </div>
+            <span className="font-display text-sm font-bold tracking-tight text-white">
+              Karl Evalle · Checkout
+            </span>
           </Link>
-          <Link to="/" className="text-xs font-medium text-blue-600 hover:underline">
+          <Link to="/" className="text-xs font-medium text-zinc-400 transition hover:text-white">
             Return to store
           </Link>
         </div>
@@ -117,10 +147,10 @@ export function CheckoutPage() {
         onCustomerNoteChange={setCustomerNote}
       />
 
-      <div className="mx-auto grid max-w-6xl lg:grid-cols-[1fr_440px]">
+      <div className="mx-auto grid max-w-[1220px] lg:grid-cols-[1fr_420px]">
         <form onSubmit={handleSubmit} className="space-y-7 px-4 py-8 sm:px-8">
           {error && (
-            <div className="rounded-md border border-rose-300 bg-rose-50 p-3 text-sm text-rose-700">
+            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300">
               {error}
             </div>
           )}
@@ -133,20 +163,23 @@ export function CheckoutPage() {
           />
 
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold">Delivery</h2>
+            <h2 className="font-display text-lg font-semibold text-white">Delivery</h2>
             <CheckoutAddressFields value={shipping} onChange={setShipping} />
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold">Shipping method</h2>
+            <h2 className="font-display text-lg font-semibold text-white">Shipping method</h2>
             <CheckoutShippingMethods
               value={deliveryMethod}
               onChange={setDeliveryMethod}
+              meetupLocations={meetupLocations}
+              selectedMeetupId={selectedMeetupId}
+              onSelectMeetup={setSelectedMeetupId}
             />
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold">Payment</h2>
+            <h2 className="font-display text-lg font-semibold text-white">Payment</h2>
             <CheckoutPaymentBox
               paymentMethod={paymentMethod}
               onPaymentMethodChange={setPaymentMethod}
@@ -167,7 +200,7 @@ export function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-6 py-4 text-base font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-semibold text-black transition hover:bg-zinc-200 disabled:opacity-60"
           >
             {submitting && <Loader2 className="h-5 w-5 animate-spin" />}
             {submitting
@@ -178,7 +211,7 @@ export function CheckoutPage() {
           </button>
         </form>
 
-        <aside className="hidden border-l border-slate-200 bg-[#fafafa] px-8 py-8 lg:block">
+        <aside className="hidden border-l border-zinc-900 bg-[#0A0A0B] px-8 py-8 lg:block">
           <div className="sticky top-8">
             <CheckoutOrderSummary
               items={items}

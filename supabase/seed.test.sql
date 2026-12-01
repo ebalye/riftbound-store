@@ -77,3 +77,11 @@ on conflict (card_slug, condition, finish) do update
 set
   public_code = excluded.public_code,
   image_url = excluded.image_url;
+
+insert into public.meetup_locations (name, address, schedule_notes, fee_php, is_active)
+select 'Robinsons Galleria', 'Ortigas Ave, Quezon City (Level 3 Hobby Area)', 'Weekdays 6–8 PM · Weekends by schedule', 0, true
+where not exists (select 1 from public.meetup_locations where name = 'Robinsons Galleria');
+
+insert into public.meetup_locations (name, address, schedule_notes, fee_php, is_active)
+select 'SM Megamall', 'Bldg A, Mandaluyong City (Food Court / LGS Area)', 'Saturdays & Sundays 1–6 PM', 0, true
+where not exists (select 1 from public.meetup_locations where name = 'SM Megamall');

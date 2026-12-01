@@ -42,14 +42,14 @@ export function CheckoutPaymentBox({
   const xenditEnabled = FEATURES.xenditCheckout;
 
   return (
-    <div className="overflow-hidden rounded-md border border-slate-300 bg-white">
+    <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-[#111113]">
       <label
-        className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 ${
+        className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 ${
           !xenditEnabled
-            ? "cursor-not-allowed bg-slate-50/70 opacity-55"
+            ? "cursor-not-allowed opacity-50"
             : paymentMethod === "xendit"
-              ? "cursor-pointer bg-blue-50/60"
-              : "cursor-pointer hover:bg-slate-50"
+              ? "cursor-pointer bg-zinc-900/90"
+              : "cursor-pointer hover:bg-zinc-900/40"
         }`}
       >
         <div className="flex items-center gap-2.5">
@@ -59,10 +59,10 @@ export function CheckoutPaymentBox({
             disabled={!xenditEnabled}
             checked={xenditEnabled && paymentMethod === "xendit"}
             onChange={() => xenditEnabled && onPaymentMethodChange("xendit")}
-            className="h-4 w-4 accent-blue-600"
+            className="h-4 w-4 accent-white"
           />
-          <Lock className={`h-4 w-4 ${xenditEnabled ? "text-blue-600" : "text-slate-400"}`} />
-          <span className="text-sm font-semibold text-slate-900">
+          <Lock className="h-4 w-4 text-zinc-400" />
+          <span className="text-sm font-semibold text-white">
             Xendit Secure Checkout
           </span>
         </div>
@@ -71,34 +71,34 @@ export function CheckoutPaymentBox({
             {CHANNELS.map((ch) => (
               <span
                 key={ch}
-                className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700"
+                className="rounded border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300"
               >
                 {ch}
               </span>
             ))}
           </div>
         ) : (
-          <span className="rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+          <span className="rounded-full border border-zinc-700 bg-zinc-950 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
             Coming Soon
           </span>
         )}
       </label>
 
       {xenditEnabled && paymentMethod === "xendit" && (
-        <div className="flex flex-col items-center gap-2 border-t border-slate-200 bg-slate-50 px-6 py-4 text-center">
-          <ExternalLink className="h-6 w-6 text-slate-400" />
-          <p className="max-w-sm text-xs leading-relaxed text-slate-600">
-            After clicking <strong>Pay now</strong>, you will be redirected to
+        <div className="flex flex-col items-center gap-2 border-t border-zinc-800 bg-zinc-950 px-6 py-4 text-center">
+          <ExternalLink className="h-6 w-6 text-zinc-400" />
+          <p className="max-w-sm text-xs leading-relaxed text-zinc-400">
+            After clicking <strong className="text-white">Pay now</strong>, you will be redirected to
             Xendit Secure Checkout to complete your purchase in PHP (₱).
           </p>
         </div>
       )}
 
       <label
-        className={`flex cursor-pointer items-center justify-between gap-2 border-t border-slate-200 px-4 py-3 ${
+        className={`flex cursor-pointer items-center justify-between gap-2 border-t border-zinc-800 px-4 py-3.5 ${
           paymentMethod === "bank_transfer"
-            ? "bg-blue-50/60"
-            : "hover:bg-slate-50"
+            ? "bg-zinc-900/90"
+            : "hover:bg-zinc-900/40"
         }`}
       >
         <div className="flex items-center gap-2.5">
@@ -107,28 +107,28 @@ export function CheckoutPaymentBox({
             name="paymentMethod"
             checked={paymentMethod === "bank_transfer"}
             onChange={() => onPaymentMethodChange("bank_transfer")}
-            className="h-4 w-4 accent-blue-600"
+            className="h-4 w-4 accent-white"
           />
-          <Building2 className="h-4 w-4 text-slate-700" />
-          <span className="text-sm font-semibold text-slate-900">
+          <Building2 className="h-4 w-4 text-zinc-300" />
+          <span className="text-sm font-semibold text-white">
             Bank Transfer (Manual Verification)
           </span>
         </div>
-        <span className="text-[11px] font-medium text-slate-500">
-          No Xendit
+        <span className="text-[11px] font-medium text-zinc-400">
+          Direct
         </span>
       </label>
 
       {paymentMethod === "bank_transfer" && (
-        <div className="space-y-3 border-t border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-          <div className="rounded border border-slate-200 bg-white p-3 leading-relaxed">
-            <p className="font-semibold text-slate-900">
+        <div className="space-y-3 border-t border-zinc-800 bg-zinc-950 p-4 text-xs text-zinc-300">
+          <div className="rounded-xl border border-zinc-800 bg-[#111113] p-3 leading-relaxed">
+            <p className="font-semibold text-white">
               Bank Transfer Instructions
             </p>
-            <p>BPI / UnionBank / InstaPay — Account Name: Riftbound Vault</p>
-            <p className="text-slate-500">
-              Your order status will be set to <strong>Pending</strong> until an
-              admin verifies your uploaded proof of payment.
+            <p className="text-zinc-300">BPI / UnionBank / InstaPay — Karl Evalle Store</p>
+            <p className="text-zinc-400">
+              Your order status will be set to <strong className="text-white">Pending</strong> until
+              your uploaded proof of payment is verified.
             </p>
           </div>
 
@@ -137,11 +137,11 @@ export function CheckoutPaymentBox({
             value={bankReference}
             onChange={(e) => onBankReferenceChange(e.target.value)}
             placeholder="Reference number or sender account name (optional)"
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
+            className="w-full rounded-xl border border-zinc-800 bg-[#111113] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-white focus:outline-none"
           />
 
           <div className="flex items-center gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 font-medium text-slate-800 hover:bg-slate-100">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-zinc-700 bg-[#111113] px-3.5 py-2 font-medium text-white transition hover:border-white">
               {uploading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
@@ -160,12 +160,12 @@ export function CheckoutPaymentBox({
               />
             </label>
             {paymentProofUrl && (
-              <span className="font-medium text-emerald-700">
+              <span className="font-medium text-emerald-400">
                 Proof attached
               </span>
             )}
           </div>
-          {uploadError && <p className="text-rose-600">{uploadError}</p>}
+          {uploadError && <p className="text-rose-400">{uploadError}</p>}
         </div>
       )}
     </div>

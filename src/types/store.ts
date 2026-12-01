@@ -61,6 +61,16 @@ export type DeliveryMethod =
 
 export type PaymentMethod = "xendit" | "bank_transfer";
 
+export interface MeetupLocation {
+  id: string;
+  name: string;
+  address: string;
+  schedule_notes: string | null;
+  fee_php: number;
+  is_active: boolean;
+  created_at: string;
+}
+
 export interface OrderItem {
   id: string;
   order_id: string;
@@ -111,6 +121,7 @@ export interface Order {
   shipped_email_id: string | null;
   last_email_error: string | null;
   customer_note: string | null;
+  meetup_location_name?: string | null;
   stock_restored: boolean;
   created_at: string;
   updated_at: string;

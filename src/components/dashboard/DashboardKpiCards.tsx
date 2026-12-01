@@ -25,9 +25,9 @@ export function DashboardKpiCards({
       {cards.map((card) => (
         <div
           key={card.label}
-          className="rounded-xl border border-[#1E2235] bg-[#131624] p-4"
+          className="rounded-2xl border border-zinc-800 bg-[#111113] p-4"
         >
-          <p className="font-mono text-xs text-slate-400">{card.label}</p>
+          <p className="font-mono text-xs text-zinc-400">{card.label}</p>
           <p className="font-display mt-1 text-2xl font-bold text-white">
             {card.value}
           </p>

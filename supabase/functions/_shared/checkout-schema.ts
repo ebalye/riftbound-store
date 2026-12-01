@@ -23,6 +23,8 @@ export const checkoutPayloadSchema = z.object({
   paymentMethod: z.enum(["xendit", "bank_transfer"]).default("xendit"),
   paymentProofUrl: z.string().url().optional(),
   bankReference: z.string().trim().max(120).optional().default(""),
+  meetupLocationId: z.string().uuid().optional(),
+  meetupLocationName: z.string().trim().max(200).optional(),
   shippingAddress: addressSchema,
   billingAddress: addressSchema,
   customerNote: z.string().trim().max(500).optional().default(""),

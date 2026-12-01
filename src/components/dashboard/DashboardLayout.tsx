@@ -13,39 +13,48 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   };
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `font-mono flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition ${
+    `whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition ${
       isActive
-        ? "bg-[#00E5FF]/15 text-[#00E5FF]"
-        : "text-slate-300 hover:bg-[#1E2235] hover:text-white"
+        ? "bg-white text-black font-semibold"
+        : "text-zinc-400 hover:text-white"
     }`;
 
   return (
-    <div className="min-h-screen bg-[#0B0D14] text-slate-100">
-      <header className="border-b border-[#1E2235] bg-[#131624]">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
+      <header className="sticky top-0 z-30 border-b border-zinc-900 bg-black/95 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2.5">
-              <Link to="/dashboard" className="text-sm font-bold text-white">
-                Riftbound Seller Admin
+              <Link to="/dashboard" className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 p-1.5">
+                  <img src="/logo.png" alt="Karl Evalle" className="h-full w-full object-contain" />
+                </div>
+                <span className="font-display text-sm font-bold tracking-tight text-white">
+                  Seller Admin
+                </span>
               </Link>
               <EnvBadge />
             </div>
             <nav className="flex items-center gap-1">
               <NavLink to="/dashboard" end className={navClass}>
-                <Package className="h-4 w-4" />
-                Orders
+                <span className="inline-flex items-center gap-1.5">
+                  <Package className="h-3.5 w-3.5" />
+                  Orders
+                </span>
               </NavLink>
               <NavLink to="/dashboard/inventory" className={navClass}>
-                <Boxes className="h-4 w-4" />
-                Inventory
+                <span className="inline-flex items-center gap-1.5">
+                  <Boxes className="h-3.5 w-3.5" />
+                  Inventory &amp; Meetups
+                </span>
               </NavLink>
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-amber-400"
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950 px-3.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-white"
             >
               <Store className="h-3.5 w-3.5" />
               Storefront
@@ -53,7 +62,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-white"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign out
@@ -61,7 +70,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-[1220px] px-4 py-8 sm:px-6">{children}</main>
     </div>
   );
 }

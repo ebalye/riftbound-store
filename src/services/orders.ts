@@ -13,6 +13,8 @@ export interface CheckoutRequestPayload {
   paymentMethod: PaymentMethod;
   paymentProofUrl?: string;
   bankReference?: string;
+  meetupLocationId?: string;
+  meetupLocationName?: string;
   shippingAddress: ShippingAddress;
   billingAddress: ShippingAddress;
   customerNote: string;

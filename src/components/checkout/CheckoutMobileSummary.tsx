@@ -15,11 +15,11 @@ export function CheckoutMobileSummary(props: CheckoutMobileSummaryProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-b border-slate-200 bg-[#fafafa] px-4 py-3 lg:hidden">
+    <div className="border-b border-zinc-800 bg-[#111113] px-4 py-3 lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between text-sm font-medium text-blue-600"
+        className="flex w-full cursor-pointer items-center justify-between text-sm font-medium text-white"
       >
         <span>{open ? "Hide" : "Show"} order summary</span>
         {open ? (

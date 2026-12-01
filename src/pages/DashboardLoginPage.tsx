@@ -45,11 +45,11 @@ export function DashboardLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B0D14] px-4 text-slate-100">
-      <div className="w-full max-w-sm space-y-5 rounded-xl border border-[#1E2235] bg-[#131624] p-6">
+    <div className="flex min-h-screen items-center justify-center bg-[#09090B] px-4 text-zinc-100">
+      <div className="w-full max-w-sm space-y-5 rounded-2xl border border-zinc-800 bg-[#111113] p-6">
         <div>
-          <h1 className="text-xl font-bold text-white">Seller Dashboard</h1>
-          <p className="text-xs text-slate-400">
+          <h1 className="font-display text-xl font-bold text-white">Seller Dashboard</h1>
+          <p className="text-xs text-zinc-400">
             Sign in with your authorized seller account.
           </p>
         </div>
@@ -67,7 +67,7 @@ export function DashboardLoginPage() {
             placeholder="Admin email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-white focus:outline-none"
           />
           <input
             type="password"
@@ -75,35 +75,35 @@ export function DashboardLoginPage() {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-white focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading}
-            className="font-mono w-full rounded-lg bg-[#00E5FF] py-2.5 text-sm font-bold text-[#0B0D14] hover:brightness-110 disabled:opacity-50"
+            className="w-full cursor-pointer rounded-full bg-white py-2.5 text-sm font-semibold text-black transition hover:bg-zinc-200 disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign in with Email"}
           </button>
         </form>
 
         <div className="relative flex items-center justify-center">
-          <span className="border-t border-slate-800 w-full" />
-          <span className="bg-slate-900 px-2 text-xs text-slate-500">or</span>
-          <span className="border-t border-slate-800 w-full" />
+          <span className="w-full border-t border-zinc-800" />
+          <span className="bg-[#111113] px-2 text-xs text-zinc-500">or</span>
+          <span className="w-full border-t border-zinc-800" />
         </div>
 
         <button
           type="button"
           disabled={loading}
           onClick={handleGoogleLogin}
-          className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+          className="w-full cursor-pointer rounded-full border border-zinc-700 bg-zinc-950 py-2.5 text-sm font-semibold text-white transition hover:border-white disabled:opacity-50"
         >
           Continue with Google
         </button>
 
-        <p className="text-center text-xs text-slate-400">
+        <p className="text-center text-xs text-zinc-400">
           New here?{" "}
-          <Link to="/signup" className="text-amber-300 hover:underline">
+          <Link to="/signup" className="text-white hover:underline">
             Create an account
           </Link>
         </p>
