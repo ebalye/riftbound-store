@@ -10,6 +10,7 @@ insert into public.store_listings (
   energy,
   might,
   rarity,
+  image_url,
   condition,
   finish,
   price_php,
@@ -22,12 +23,13 @@ values
     'test-card-1',
     'super-mega-death-rocket',
     'Super Mega Death Rocket!',
-    'OGN-040',
+    'OGN-252/298',
     'OGN',
     array['Fury'],
     4,
     null,
     'Rare',
+    'https://openrift.app/media/cards/9d758705-19f8-4d3b-87d2-b596d3c8c67e-full.webp',
     'Near Mint',
     'Non-Foil',
     150.00,
@@ -36,15 +38,16 @@ values
     'Test environment sample listing'
   ),
   (
-    'test-card-2',
-    'jinx-loose-cannon',
-    'Jinx, Loose Cannon',
-    'OGN-001',
+    '019cfc3b-038b-7152-9aca-d3d552ecc5f7',
+    'jinx-demolitionist',
+    'Jinx, Demolitionist',
+    'OGN-030/298',
     'OGN',
-    array['Fury', 'Chaos'],
-    5,
-    5,
-    'Showcase',
+    array['Fury'],
+    3,
+    4,
+    'Rare',
+    'https://openrift.app/media/cards/a4138624-029f-416e-9937-b753af0b8627-full.webp',
     'Near Mint',
     'Foil',
     450.00,
@@ -53,15 +56,16 @@ values
     'Test environment sample listing'
   ),
   (
-    'test-card-3',
-    'viktor-herald-of-the-arcane',
-    'Viktor, Herald of the Arcane',
-    'OGN-072',
+    '019cfc3b-0389-737c-b694-ede9591326bb',
+    'viktor-leader',
+    'Viktor, Leader',
+    'OGN-246/298',
     'OGN',
-    array['Mind', 'Order'],
+    array['Order'],
     4,
     4,
     'Epic',
+    'https://openrift.app/media/cards/544df4e8-7d43-4ffa-a9b1-3a08e8be6add-full.webp',
     'Lightly Played',
     'Non-Foil',
     220.00,
@@ -69,4 +73,7 @@ values
     true,
     'Test environment sample listing'
   )
-on conflict (card_slug, condition, finish) do nothing;
+on conflict (card_slug, condition, finish) do update
+set
+  public_code = excluded.public_code,
+  image_url = excluded.image_url;

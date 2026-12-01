@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import type { StoreListing } from "@/types/store";
+import { CardImage } from "@/components/ui/CardImage";
 import { deleteListing, updateListingFields } from "@/services/listings";
 
 interface InventoryRowProps {
@@ -47,10 +48,11 @@ export function InventoryRow({ listing, onChanged }: InventoryRowProps) {
     <tr className="border-t border-slate-800 text-sm">
       <td className="py-3 pr-4">
         <div className="flex items-center gap-3">
-          <img
-            src={listing.image_url ?? "/placeholder-card.png"}
+          <CardImage
+            src={listing.image_url}
             alt={listing.card_name}
-            className="h-12 w-9 rounded object-cover bg-slate-800"
+            variant="120w"
+            className="h-12 w-9 shrink-0 rounded object-cover"
           />
           <div>
             <p className="font-semibold text-white">{listing.card_name}</p>
