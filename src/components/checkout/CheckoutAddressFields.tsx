@@ -21,7 +21,7 @@ const PH_PROVINCES = [
 ];
 
 const inputClass =
-  "w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-white focus:outline-none";
+  "w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder-zinc-500 focus:border-zinc-500 focus:outline-none";
 
 export function CheckoutAddressFields({
   value,
@@ -41,7 +41,7 @@ export function CheckoutAddressFields({
           type="text"
           readOnly
           value={value.country}
-          className={`${inputClass} bg-zinc-900 text-zinc-400`}
+          className={`${inputClass} bg-zinc-100 text-zinc-700`}
         />
       </div>
 

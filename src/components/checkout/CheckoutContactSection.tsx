@@ -20,7 +20,7 @@ export function CheckoutContactSection({
         placeholder="Email"
         value={email}
         onChange={(e) => onEmailChange(e.target.value)}
-        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-white focus:outline-none"
+        className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
       />
       <label className="flex items-center gap-2 text-xs text-zinc-400">
         <input

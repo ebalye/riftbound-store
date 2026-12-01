@@ -61,7 +61,7 @@ export function CheckoutOrderSummary({
         value={customerNote}
         onChange={(e) => onCustomerNoteChange(e.target.value)}
         placeholder="Order note (optional, e.g. meetup schedule)"
-        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-white focus:outline-none"
+        className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
       />
 
       <div className="space-y-2 border-t border-zinc-800 pt-4 text-sm">
