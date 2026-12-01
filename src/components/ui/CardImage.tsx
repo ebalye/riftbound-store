@@ -32,7 +32,7 @@ export function CardImage({
   sizes,
   priority = false,
   className = "h-full w-full object-cover",
-  wrapperClassName = "",
+  wrapperClassName = "h-full w-full",
   draggable,
   imgRef,
 }: CardImageProps) {
@@ -77,7 +77,7 @@ export function CardImage({
 
   return (
     <div
-      className={`relative h-full w-full overflow-hidden bg-zinc-950 ${wrapperClassName}`}
+      className={`relative overflow-hidden bg-zinc-950 ${wrapperClassName}`}
     >
       <div
         aria-hidden="true"
