@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Check } from "lucide-react";
 import type { CatalogCard } from "@/types/catalog";
-import { CardRulesText } from "@/components/cards/CardRulesText";
 import { CardImage } from "@/components/ui/CardImage";
+import { ScrollableCardDescription } from "@/components/deckbuilder/ScrollableCardDescription";
 
 interface DeckCardBrowserTileProps {
   card: CatalogCard;
@@ -30,6 +30,7 @@ export function DeckCardBrowserTile({
 }: DeckCardBrowserTileProps) {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const detailsRef = useRef<HTMLDivElement | null>(null);
+  const [hovered, setHovered] = useState(false);
 
   const isSideboard = !isBattlefield && targetZone === "sideboard";
   const disabled =
@@ -56,6 +57,7 @@ export function DeckCardBrowserTile({
   }, []);
 
   const animateHover = (entering: boolean) => {
+    setHovered(entering);
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -79,18 +81,20 @@ export function DeckCardBrowserTile({
 
   return (
     <div className="flex h-full min-h-0 w-full items-center justify-center">
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={onAction}
+      <div
         onMouseEnter={() => animateHover(true)}
         onMouseLeave={() => animateHover(false)}
-        onFocus={() => animateHover(true)}
-        onBlur={() => animateHover(false)}
-        title={actionHint}
-        className={`relative aspect-[5/7] w-[min(100%,calc(max(50cqh-2px,150px)*5/7))] cursor-pointer overflow-hidden rounded-lg border bg-[#0B0D14] text-left transition-colors active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${borderTone}`}
+        className={`relative aspect-[5/7] w-[min(100%,calc(max(50cqh-2px,150px)*5/7))] overflow-hidden rounded-lg border bg-[#0B0D14] transition-colors ${borderTone}`}
       >
-        <div className="relative h-full w-full overflow-hidden bg-[#131624]">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={onAction}
+          onFocus={() => animateHover(true)}
+          onBlur={() => animateHover(false)}
+          title={actionHint}
+          className="relative block h-full w-full cursor-pointer overflow-hidden bg-[#131624] text-left transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+        >
           <CardImage
             imgRef={imgRef}
             src={card.imageUrl}
@@ -111,7 +115,7 @@ export function DeckCardBrowserTile({
               {copies}/{maxCopies}
             </span>
           )}
-        </div>
+        </button>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t border-zinc-800/80 bg-gradient-to-t from-[#09090B] via-[#09090B]/95 to-[#09090B]/80 px-2 py-1 backdrop-blur-xs">
           <p className="line-clamp-1 text-[11px] font-semibold text-white">
@@ -127,14 +131,20 @@ export function DeckCardBrowserTile({
                 </p>
               )}
               {description && (
-                <div className="mt-1 max-h-24 overflow-hidden">
-                  <CardRulesText text={description} className="text-[10px] leading-snug" />
-                </div>
+                <ScrollableCardDescription
+                  text={description}
+                  active={hovered}
+                  maxHeightClass="max-h-24"
+                  textClassName="text-[10px] leading-snug"
+                  fadeFromClass="from-[#09090B]"
+                  onBodyClick={!disabled ? onAction : undefined}
+                  className="mt-1"
+                />
               )}
             </div>
           )}
         </div>
-      </button>
+      </div>
     </div>
   );
 }
